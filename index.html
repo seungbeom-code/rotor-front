@@ -45,14 +45,14 @@ const IS_TOUCH = (() => { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(n
 // ───────── 전선(스테이지) ─────────
 // len: 전장 길이, posts: 거점 수, ai: 적 수입 배수, flak: 적이 대공차를 쓰나, gun/gunN: 적 건쉽 출격 간격(초)/동시 대수, hq: 적 본부 체력
 const STAGES = [
-  { name: 'Green Valley', theme: 'grass',  len: 3000, posts: 2, ai: 0.6,  flak: false, gun: 0,  gunN: 0, hq: 1500, start: 300, brief: 'Learn the ropes: take the outposts, break the red HQ.' },
-  { name: 'Dry Creek',    theme: 'dry',    len: 3300, posts: 3, ai: 0.76, flak: true,  gun: 0,  gunN: 0, hq: 1600, start: 300, brief: 'Red flak trucks appear. Keep your copter out of their reach.' },
-  { name: 'Pine Ridge',   theme: 'pine',   len: 3600, posts: 3, ai: 0.92, flak: true,  gun: 80, gunN: 1, hq: 1800, start: 320, brief: 'Enemy gunships take to the air. Your flak can help.' },
-  { name: 'Dust Bowl',    theme: 'desert', len: 3900, posts: 3, ai: 1.04, flak: true,  gun: 65, gunN: 1, hq: 1900, start: 340, brief: 'Open desert. The enemy now attacks in waves.' },
-  { name: 'Night Ford',   theme: 'night',  len: 4200, posts: 4, ai: 1.14, flak: true,  gun: 55, gunN: 1, hq: 2000, start: 360, brief: 'A night crossing. Follow the tracers.' },
-  { name: 'Frost Pass',   theme: 'snow',   len: 4500, posts: 4, ai: 1.24, flak: true,  gun: 50, gunN: 2, hq: 2100, start: 380, brief: 'Two gunships guard the pass.' },
-  { name: 'Red Canyon',   theme: 'dusk',   len: 4600, posts: 4, ai: 1.28, flak: true,  gun: 45, gunN: 2, hq: 2200, start: 400, brief: 'A rich enemy. Hold the outposts.' },
-  { name: 'Iron Gate',    theme: 'iron',   len: 4800, posts: 5, ai: 1.36, flak: true,  gun: 40, gunN: 2, hq: 2300, start: 420, brief: 'The last fortress. They throw everything at you.' },
+  { name: 'Green Valley', theme: 'grass',  len: 3000, posts: 2, ai: 0.66,  flak: false, gun: 0,  gunN: 0, hq: 1500, start: 300, brief: 'Learn the ropes: take the outposts, break the red HQ.' },
+  { name: 'Dry Creek',    theme: 'dry',    len: 3300, posts: 3, ai: 0.86, flak: true,  gun: 0,  gunN: 0, hq: 1600, start: 300, brief: 'Red flak trucks appear. Keep your copter out of their reach.' },
+  { name: 'Pine Ridge',   theme: 'pine',   len: 3600, posts: 3, ai: 1.1, flak: true,  gun: 80, gunN: 1, hq: 1800, start: 320, brief: 'Enemy gunships take to the air. Some drop troops behind your lines.' },
+  { name: 'Dust Bowl',    theme: 'desert', len: 3900, posts: 3, ai: 1.25, flak: true,  gun: 65, gunN: 1, hq: 1900, start: 340, brief: 'Open desert. The enemy now attacks in waves.' },
+  { name: 'Night Ford',   theme: 'night',  len: 4200, posts: 4, ai: 1.37, flak: true,  gun: 55, gunN: 1, hq: 2000, start: 360, brief: 'A night crossing. Follow the tracers.' },
+  { name: 'Frost Pass',   theme: 'snow',   len: 4500, posts: 4, ai: 1.49, flak: true,  gun: 50, gunN: 2, hq: 2100, start: 380, brief: 'Two gunships guard the pass.' },
+  { name: 'Red Canyon',   theme: 'dusk',   len: 4600, posts: 4, ai: 1.54, flak: true,  gun: 45, gunN: 2, hq: 2200, start: 400, brief: 'A rich enemy. Hold the outposts.' },
+  { name: 'Iron Gate',    theme: 'iron',   len: 4800, posts: 5, ai: 1.63, flak: true,  gun: 40, gunN: 2, hq: 2300, start: 420, brief: 'The last fortress. They throw everything at you.' },
 ];
 const THEMES = {
   grass:  { sky: ['#5ea7e0', '#cfe8f3'], far: '#92b4ca', mid: '#6d9b66', ground: '#79a24b', dirt: '#866a46', tree: '#3f7d39', trunk: '#6b4a2f', rock: '#8c8f92', deco: ['tree', 'bush'] },
@@ -85,7 +85,7 @@ const BOUNTY = [{ rifle: 5, tank: 25, flak: 18 }, { rifle: 7, tank: 35, flak: 26
 const G = { scene: 'title', si: 0, st: STAGES[0], t: 0, clk: 0, menuT: 0, paused: false, over: null, overT: 0, res: null, money: [0, 0], lives: 3, lost: 0, cam: 0, shake: 0, WL: 3400, spq: [], buyCd: {}, stats: {}, msgs: [], tip: 99, tipT: 0, bot: false, hqWarnT: 0, lowT: 0, dropTip: false };
 let units = [], shots = [], fx = [], tracers = [], survivors = [], posts = [], floats = [], wrecks = [], eHelis = [], bases = [];
 const heli = { kind: 'h', x: 0, y: 0, vx: 0, vy: 0, face: 1, fa: 1, tilt: 0, hp: 100, max: 100, bombs: 6, maxB: 6, seats: [], landed: true, alive: false, resT: 0, fcd: 0, bcd: 0, rl: 0, dl: 0, ul: 0, hitT: 0, rot: 0 };
-const ai = { money: 0, plan: [], think: 3, gunT: 0, wave: false, waveT: 70 };
+const ai = { money: 0, plan: [], think: 3, gunT: 0, wave: false, waveT: 70, heat: 0, rally: 0, holdT: 0 };
 const inp = { sx: 0, sy: 0, fire: false, bomb: false };
 const keys = {};
 const stick = { id: null, cx: 0, cy: 0, x: 0, y: 0 };
@@ -183,7 +183,7 @@ function startStage(i) {
   bases[0].hp = bases[0].max = 2000; bases[1].hp = bases[1].max = S.hq;
   posts = [];
   for (let k = 0; k < S.posts; k++) posts.push({ x: Math.round(S.len * (0.22 + 0.56 * (k + 0.5) / S.posts)), owner: -1, prog: 0, capT: -1 });
-  Object.assign(ai, { money: S.start * 0.6, plan: [], think: 4, gunT: S.gun * 1.2, wave: false, waveT: 70 });
+  Object.assign(ai, { money: S.start * 0.6, plan: [], think: 4, gunT: S.gun * 1.2, wave: false, waveT: 70, heat: 0, rally: S.len * 0.7, holdT: 0 });
   resetHeli();
   genScenery(i);
   G.tip = i === 0 ? 0 : 99; G.tipT = 0; G.hqWarnT = 0; G.lowT = 0; G.dropTip = false;
@@ -342,8 +342,17 @@ function heliDie() {
 // ───────── 적 건쉽 ─────────
 function spawnGunship() {
   const b = bases[1];
-  eHelis.push({ kind: 'e', x: b.pad, y: GY - HB, vx: 0, vy: 0, face: -1, fa: -1, tilt: 0, hp: 120, max: 120, cd: 1.5, burst: 6, st: 'up', rot: 0, hitT: 0, dead: false, t: 0 });
+  const e = { kind: 'e', x: b.pad, y: GY - HB, vx: 0, vy: 0, face: -1, fa: -1, tilt: 0, hp: 120, max: 120, cd: 1.5, burst: 6, st: 'up', rot: 0, hitT: 0, dead: false, t: 0, cargo: 0, rx: 0 };
+  eHelis.push(e);
+  if (G.si >= 2 && Math.random() < 0.35 + G.si * 0.06) raidPlan(e);
   msg('Enemy gunship inbound!', '#ff9d8a'); sfx('alarm');
+}
+function raidPlan(e) {   // 우리 뒤쪽 거점에 보병을 몰래 내려놓는 작전
+  let front = bases[0].x; for (const u of units) if (u.team === 0 && !u.dead && u.x > front) front = u.x;
+  const ok = posts.filter(p => p.owner === 0 && p.x < front - 150 && !units.some(u => u.team === 0 && !u.dead && Math.abs(u.x - p.x) < 220));
+  if (!ok.length) return false;
+  e.cargo = 3; e.rx = ok[Math.floor(Math.random() * ok.length)].x + rand(-30, 30); e.st = 'raid';
+  return true;
 }
 function steer(e, tx, ty, mx, dt) {
   const dx = tx - e.x, dy = ty - e.y, d = Math.hypot(dx, dy), sp = Math.min(mx, d * 1.5);
@@ -356,20 +365,48 @@ function eHeliStep(e, dt) {
   e.t += dt; e.cd -= dt; e.hitT -= dt; e.rot += dt * 32;
   const b = bases[1]; let tx = e.x, ty = 250, aim = null;
   if (e.st === 'up') { ty = 240; if (e.y < 290) e.st = 'fight'; }
+  else if (e.st === 'raid') {   // 높이 날아 들어가 거점 옆에 내린다
+    tx = e.rx; ty = Math.abs(e.x - e.rx) < 40 ? GY - HB : TOP_Y + 20;
+    if (e.hp < e.max * 0.5) { e.st = 'ret'; e.cargo = 0; }
+    else if (Math.abs(e.x - e.rx) < 20 && e.y > GY - HB - 4) {
+      for (let k = 0; k < e.cargo; k++) { const u = spawnUnit(1, 'rifle', e.x); u.x = e.x + rand(-14, 14); }
+      e.cargo = 0; e.st = 'up'; msg('Enemy troops landed behind your lines!', '#ff9d8a', 3); sfx('alarm');
+    }
+  }
   else if (e.st === 'ret') {   // 많이 다치면 기지로 돌아가 고친다
     tx = b.pad; ty = GY - HB;
     if (Math.abs(e.x - b.pad) < 16 && e.y > GY - HB - 3) { e.vx = 0; e.vy = 0; e.y = GY - HB; e.hp = Math.min(e.max, e.hp + 16 * dt); if (e.hp >= e.max) e.st = 'up'; return; }
   } else {
-    if (e.hp < e.max * 0.3) e.st = 'ret';
+    if (e.hp < e.max * 0.4) e.st = 'ret';
     const h = heli;
-    if (h.alive && Math.abs(h.x - e.x) < 700) { aim = h; tx = h.x + (e.x >= h.x ? 1 : -1) * 230; ty = clamp(h.y + Math.sin(e.t * 1.3) * 30, TOP_Y + 10, GY - 50); }
-    else {
-      let f = null; for (const u of units) if (u.team === 0 && !u.dead && (!f || u.x > f.x)) f = u;   // 가장 앞에 나온 우리 편
-      if (f) { aim = f; tx = Math.max(f.x + 250, bases[0].x + 420); ty = 300 + Math.sin(e.t) * 20; }
+    const flaks = units.filter(u => u.team === 0 && u.type === 'flak' && !u.dead);
+    const danger = (x, y) => flaks.some(f => Math.hypot(f.x - x, GY - 18 - y) < UT.flak.arng + 30);   // 우리 대공차 사거리
+    const hunt = h.alive && !h.landed && Math.abs(h.x - e.x) < 750 && (h.hp <= e.hp * 1.6 || h.hp < h.max * 0.5 || Math.abs(h.x - e.x) < 320);
+    const lure = h.alive && !h.landed && Math.abs(h.x - e.x) < 520 && h.hp > e.hp * 1.3;
+    if (lure) {   // 더 센 헬기가 쫓아오면 우리 대공차나 본부 대공포 쪽으로 끌고 간다
+      aim = h; let cov = b.x - 120;
+      for (const u of units) if (u.team === 1 && u.type === 'flak' && !u.dead && u.x > h.x + 80 && u.x < cov) cov = u.x;
+      tx = Math.max(cov + 40, h.x + 200); ty = clamp(h.y + Math.sin(e.t * 4) * 60, TOP_Y + 20, GY - 60);
+    } else if (hunt) {   // 약해진 헬기는 끝까지 쫓는다
+      aim = h; const side = e.x >= h.x ? 1 : -1;
+      tx = h.x + side * 220; ty = clamp(h.y + Math.sin(e.t * 1.3) * 30, TOP_Y + 10, GY - 50);
+      if (h.face === -side && Math.abs(h.x - e.x) < 380) ty += Math.sin(e.t * 5) * 70;   // 우리 헬기가 마주 보면 위아래로 피한다
+    } else {
+      let best = null, bs = -1e9;   // 대공차가 지키지 않는 가장 값진 표적
+      for (const u of units) {
+        if (u.team !== 0 || u.dead) continue;
+        const ax = u.x + 230, ay = 300;
+        let s = (u.type === 'tank' ? 3 : u.type === 'flak' ? 2.5 : 1.5) + u.x / G.WL * 2 - Math.abs(u.x - e.x) / 600 + (1 - u.hp / u.max) * 1.5;
+        if (posts.some(p => Math.abs(p.x - u.x) < 40 && p.owner !== 1)) s += 2;   // 거점을 빼앗는 보병
+        if (danger(ax, ay) && u.type !== 'flak') s -= 6;
+        if (s > bs) { bs = s; best = u; }
+      }
+      if (best) { aim = best; tx = Math.max(best.x + (best.type === 'flak' ? 300 : 230), bases[0].x + 420); ty = 290 + Math.sin(e.t) * 25; }
       else { tx = G.WL * 0.6; ty = 240; }
     }
+    if (danger(tx, ty)) { for (let k = 0; k < 8 && danger(tx, ty); k++) tx += 60; ty = Math.min(ty, TOP_Y + 30); }   // 대공 사거리 밖에서 싸운다
   }
-  steer(e, tx, ty, 155, dt);
+  steer(e, tx, ty, 165, dt);
   if (aim) e.face = aim.x > e.x ? 1 : -1; else if (Math.abs(e.vx) > 25) e.face = Math.sign(e.vx);
   e.fa += (e.face - e.fa) * Math.min(1, dt * 7);
   e.tilt = lerp(e.tilt, clamp(e.vx / 155, -1, 1) * 0.2, Math.min(1, dt * 5));
@@ -390,32 +427,58 @@ function eHeliHurt(e, dmg) {
 function income(team) { let v = 6 + Math.min(24, G.t * 0.03) + 3 * posts.filter(p => p.owner === team).length; if (team === 1) v *= G.st.ai; return v; }   // 시간이 갈수록 수입이 늘어 대치가 오래가지 않는다
 function countTypes(team) { const c = { rifle: 0, tank: 0, flak: 0 }; for (const u of units) if (u.team === team && !u.dead) c[u.type] += u.type === 'rifle' ? 1 / 3 : 1; return c; }
 function pickW(w) { let s = 0; for (const k in w) s += w[k]; let r = Math.random() * s; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return 'rifle'; }
-function aiPlan() {
+const PWR = { rifle: 1, tank: 5, flak: 1.5 };   // 지휘관이 보는 유닛 전투력
+function aiPlan(big) {   // 상대 구성을 보고 이기는 유닛을 고른다
   const S = G.st, me = countTypes(1), you = countTypes(0), out = [];
-  const g = 1 + (Math.random() < 0.2 + 0.06 * G.si ? 1 : 0) + (Math.random() < 0.04 * G.si ? 1 : 0);   // 한 번에 사는 묶음 크기
-  const free = posts.filter(p => p.owner !== 1).length, deep = heli.alive && heli.x > G.WL * 0.4;
+  const g = big || 1 + (Math.random() < 0.25 + 0.06 * G.si ? 1 : 0) + (Math.random() < 0.05 * G.si ? 1 : 0);   // 한 번에 사는 묶음 크기
+  const free = posts.filter(p => p.owner !== 1).length;
+  const air = heli.alive ? ai.heat : 0;                              // 우리 헬기가 얼마나 괴롭히나
+  const flakCap = Math.min(5, 1 + Math.round(air * 0.6) + (G.si >= 4 ? 1 : 0));
+  const c = { rifle: me.rifle, tank: me.tank, flak: me.flak };
   for (let i = 0; i < g; i++) {
-    const w = { rifle: 2 + free * 0.9 + (you.rifle > me.rifle + 4 ? 1 : 0), tank: 1.6 + you.tank * 0.45 + you.flak * 0.6 + G.si * 0.12 };
-    if (S.flak) w.flak = me.flak >= 3 ? 0.15 : 0.35 + (deep ? 1.3 : 0.3) + G.si * 0.1;
-    out.push(pickW(w));
+    const w = {
+      rifle: 1.4 + free * 0.9 + you.flak * 0.8 + (c.rifle < 2 ? 1 : 0),              // 소총병: 거점 점령, 대공차 사냥
+      tank: 1.6 + you.tank * 0.5 + you.rifle * 0.25 + G.si * 0.15,                   // 탱크: 탱크와 보병 무리를 잡는다
+    };
+    if (S.flak) w.flak = c.flak >= flakCap ? 0.05 : 0.3 + air * 0.9 + (c.flak < 1 && heli.alive ? 1 : 0);
+    const k = pickW(w); c[k] += k === 'rifle' ? 1 : 1; out.push(k);
   }
   return out;
 }
 function aiStep(dt) {
   const S = G.st;
-  if (S.gunN) { ai.gunT -= dt; if (ai.gunT <= 0) { if (eHelis.filter(e => !e.dead).length < S.gunN) spawnGunship(); ai.gunT = S.gun; } }
+  ai.heat *= Math.exp(-dt / 50);
+  if (heli.alive && !heli.landed && heli.x > G.WL * 0.5) ai.heat += dt * 0.04;   // 우리 헬기가 깊이 들어오면 경계
+  if (S.gunN) {
+    ai.gunT -= dt;
+    const n = eHelis.filter(e => !e.dead).length;
+    if (ai.gunT <= 0 || (n === 0 && ai.gunT < S.gun * 0.5 && !heli.alive)) { if (n < S.gunN) spawnGunship(); ai.gunT = S.gun; }   // 우리 헬기가 없을 때를 노린다
+  }
+  // 집결: 새 유닛은 본부 앞에 모였다가 무리가 커지면 한꺼번에 나간다
+  ai.rally = bases[1].x - 380;
+  const threat = units.some(u => u.team === 0 && !u.dead && u.x > ai.rally - 450);   // 본부 가까이 적이 왔다
+  let held = 0; for (const u of units) if (u.team === 1 && !u.dead && u.hold) held += PWR[u.type];
+  ai.holdT = held > 0 ? (ai.holdT || 0) + dt : 0;
+  const need = 6 + G.si * 1.5 + Math.min(6, ai.heat);
+  if (held > 0 && (held >= need || ai.holdT > 40 || threat || (held >= need * 0.5 && (!heli.alive || onPad())))) {   // 출발 신호
+    for (const u of units) if (u.team === 1) u.hold = false;
+    ai.holdT = 0;
+  }
   if (G.si >= 2 && !ai.wave) {   // 3판부터: 돈을 모았다가 한꺼번에 몰려온다
     ai.waveT -= dt;
-    if (ai.waveT <= 0) { ai.wave = true; const g = Math.min(6, 3 + Math.floor(G.si / 2)); ai.plan = []; for (let i = 0; i < g; i++) ai.plan.push(aiPlan()[0]); }
+    if (ai.waveT < 30 && (!heli.alive || onPad())) ai.waveT = 0;   // 우리 헬기가 없거나 수리 중일 때를 노린다
+    if (ai.waveT <= 0) { ai.wave = true; ai.plan = aiPlan(Math.min(7, 3 + Math.floor(G.si / 2))); }
   }
   ai.think -= dt; if (ai.think > 0) return;
-  ai.think = rand(0.6, 1.3);
+  ai.think = rand(0.5, 1.0);
+  if (ai.wave && threat && ai.money < 300) { ai.wave = false; ai.waveT = 20; ai.plan = []; }   // 급하면 모으던 돈을 지금 쓴다
   if (!ai.plan.length) ai.plan = aiPlan();
   let cost = 0, n = 0; for (const k of ai.plan) { cost += UT[k].cost; n += UT[k].n; }
-  if (ai.money >= cost && teamCount(1) + n <= CAP) {
+  if (teamCount(1) + n > CAP) { ai.plan = ai.plan.slice(0, 1); return; }
+  if (ai.money >= cost) {
     ai.money -= cost;
-    ai.plan.forEach((k, i) => { for (let j = 0; j < UT[k].n; j++) G.spq.push({ team: 1, type: k, t: G.t + i * 0.7 + j * 0.3 }); });
-    if (ai.wave) { ai.wave = false; ai.waveT = Math.max(55, 100 - G.si * 6); msg('Enemy wave incoming!', '#ff9d8a'); }
+    ai.plan.forEach((k, i) => { for (let j = 0; j < UT[k].n; j++) G.spq.push({ team: 1, type: k, t: G.t + i * 0.7 + j * 0.3, hold: G.si >= 1 && !ai.wave }); });
+    if (ai.wave) { ai.wave = false; ai.waveT = Math.max(50, 95 - G.si * 6); for (const u of units) if (u.team === 1) u.hold = false; msg('Enemy wave incoming!', '#ff9d8a'); }
     ai.plan = [];
   }
 }
@@ -470,6 +533,7 @@ function unitStep(u, dt) {
     else if (u.gi.ahead >= 2 && u.gi.near < 2) go = 1.5;                  // 뒤처지면 서둘러 따라간다
   }
   if (go && u.type === 'rifle' && posts.some(p => Math.abs(p.x - u.x) < 26 && p.owner !== u.team)) go = 0;   // 거점을 점령하는 중
+  if (go && !tg && u.hold && u.x < ai.rally + (u.id % 7) * 12) go = 0;   // 적은 본부 앞에 모여 무리가 될 때까지 기다린다
   u.moving = go > 0;
   if (!go) return;
   u.anim += dt * go;
@@ -509,6 +573,7 @@ function killUnit(u) {
   const other = 1 - u.team;
   if (other === 0) { const b = BOUNTY[1][u.type]; G.money[0] += b; G.stats.kills++; if (u.type !== 'rifle') floatText(u.x, GY + u.y - 34, '+$' + b, '#ffe27a'); }
   else ai.money += BOUNTY[0][u.type] * G.st.ai;
+  if (u.team === 1 && heli.alive && !heli.landed && Math.abs(heli.x - u.x) < 420) ai.heat += u.type === 'rifle' ? 0.35 : 1;   // 헬기에게 당하면 대공을 늘린다
   if (u.type === 'rifle') { fx.push({ k: 'body', x: u.x, y: GY + u.y, dir: u.dir, team: u.team, life: 3, max: 3 }); return; }
   boomFx(u.x, GY + u.y - 10, 0.9); sfx('boom', u.x);
   wrecks.push({ k: u.type, team: u.team, x: u.x, y: u.y, dir: u.dir, t: 0, life: 14 });
@@ -723,7 +788,7 @@ function update(dt) {
     G.money[0] += income(0) * dt; ai.money += income(1) * dt;
     for (const k in G.buyCd) G.buyCd[k] = Math.max(0, G.buyCd[k] - dt);
   }
-  for (let i = G.spq.length - 1; i >= 0; i--) { const q = G.spq[i]; if (G.t >= q.t) { G.spq.splice(i, 1); spawnUnit(q.team, q.type, bases[q.team].spawn); } }
+  for (let i = G.spq.length - 1; i >= 0; i--) { const q = G.spq[i]; if (G.t >= q.t) { G.spq.splice(i, 1); { const u = spawnUnit(q.team, q.type, bases[q.team].spawn); u.hold = !!q.hold; } } }
   if (!G.bot) readInput();
   heliStep(dt);
   if (!G.over) aiStep(dt);
