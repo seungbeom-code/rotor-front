@@ -1,0 +1,18 @@
+{
+  "name": "Rotor Front",
+  "short_name": "Rotor Front",
+  "description": "Side-scrolling helicopter battle: fly, send your troops, and break the red HQ",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#16212e",
+  "theme_color": "#16212e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
